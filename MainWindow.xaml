@@ -1,0 +1,45 @@
+﻿<Window x:Class="EspacoProgredir.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:EspacoProgredir.ViewModels"
+        Title="Espaco Progredir"
+        Height="600" Width="1000">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Background="{StaticResource PrimaryBrush}" Width="180" 
+              Visibility="{Binding IsLoggedIn, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <StackPanel Grid.Row="0">
+                <TextBlock Text="PROGREDIR" Foreground="White" FontSize="24" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Margin="0,30,0,30"/>
+                
+                <Button Content="Dashboard" Command="{Binding AbrirDashboard}" Style="{StaticResource MenuButton}"/>
+                <Button Content="Clientes" Command="{Binding AbrirClientes}" Style="{StaticResource MenuButton}"/>
+                <Button Content="Funcionários" Command="{Binding AbrirFuncionarios}" Style="{StaticResource MenuButton}"/>
+                <Button Content="Serviços" Command="{Binding AbrirServicos}" Style="{StaticResource MenuButton}"/>
+                <Button Content="Agendamentos" Command="{Binding AbrirAgendamentos}" Style="{StaticResource MenuButton}"/>
+            </StackPanel>
+            
+            <Button Grid.Row="1" Content="Sair" Command="{Binding SairCommand}" Style="{StaticResource MenuButton}" Margin="0,0,0,20" HorizontalAlignment="Center" Width="150"/>
+        </Grid>
+
+        <ContentControl Grid.Column="1" Content="{Binding TelaAtual}"/>
+    </Grid>
+</Window>
